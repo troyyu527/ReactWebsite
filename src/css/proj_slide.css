@@ -215,3 +215,39 @@
   background-size: contain;
   background-color: #f1f5fb;
 }
+
+/* ----- Revit & APS page: 1400 x 900 captures (14:9) and demo videos ----- */
+/* The Revit and BIM Health Cloud captures are all 1400 x 900, so their frame is
+   14:9 instead of the 2:1 used for the web-app screenshots: no side bars. */
+.proj-revit .photo-main {
+  aspect-ratio: 14 / 9;
+}
+
+/* A demo video fills the same frame and is never cropped. */
+.proj-cs .selected-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #0f1a2b;
+}
+
+/* The video thumbnail uses the site's play icon (src/video.png). */
+.proj-cs .thumbnail-video {
+  background-size: 60%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: #1b2a41;
+}
+.proj-cs .thumbnail-video:focus-visible {
+  outline: 2px solid var(--accent, #2f6fdb);
+  outline-offset: 2px;
+}
+
+/* Second, smaller line under a page header (the Revit & APS recording note). */
+.section-head .cs-small {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  line-height: 1.5em;
+  opacity: 0.85;
+}

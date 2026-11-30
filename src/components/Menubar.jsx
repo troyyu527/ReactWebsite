@@ -7,6 +7,7 @@ const NAV_LINKS = [
   { to: "/Projects", label: "PROJECTS" },
   { to: "/WebApps", label: "WEB APPS" },
   { to: "/BIMSoftware", label: "BIM SOFTWARE" },
+  { to: "/RevitAPS", label: "REVIT & APS" },
   { to: "/AIProjects", label: "AI PROJECTS" },
   { to: "/Contact", label: "CONTACT" },
 ]

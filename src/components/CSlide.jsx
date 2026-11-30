@@ -1,31 +1,52 @@
 import React,{useState} from 'react';
+import videoImg from "../video.png";
 
-export const CSlide = ({ project }) => {
+export const CSlide = ({ project, className = "" }) => {
 	const title = project.title;
 	const des = project.des;
 	const link = project.link;
 	const jobs = project.jobs;
 	const img = project.img;
-	const [selectedImage, setSelectedImage] = useState(img[0])
-  const handleImageClick = (clickedImagePath) => {
-    setSelectedImage(clickedImagePath);
-  };
-  // `proj-cs` widens the image window to 16:9 and shows screenshots whole
-  // rather than cropped. It is scoped to this component so the BIM gallery,
-  // which reuses these class names through Slide.jsx, keeps its own framing.
+	const video = project.video || [];
+	// One selection for both kinds: an image path or a video path.
+	const [selected, setSelected] = useState(img[0]);
+	const isVideo = video.includes(selected);
+  // `proj-cs` widens the image window and shows screenshots whole rather than
+  // cropped. It is scoped to this component so the BIM gallery, which reuses
+  // these class names through Slide.jsx, keeps its own framing. A page can add
+  // its own class (e.g. `proj-revit`) for a different frame ratio.
   return (
-		<section className="proj proj-cs">
+		<section className={`proj proj-cs ${className}`.trim()}>
 			<div className="proj-photo">
 				<div className="photo-container">
 					<div className="photo-main">
-						<div className="selected-main" style={{backgroundImage:`url('${selectedImage}')`}}></div>
+						{isVideo ? (
+							<video key={selected} className="selected-video" controls autoPlay muted playsInline preload="metadata">
+								<source src={selected} type="video/mp4" />
+							</video>
+						) : (
+							<div className="selected-main" role="img" aria-label={`${title} screenshot`} style={{backgroundImage:`url('${selected}')`}}></div>
+						)}
 					</div>
 					<div className="photo-album">
 						<ul>
-							{img.map((path,index)=>(
-								<li key={index}><div className={`thumbnail ${path === selectedImage ? 'img-selected' : ''}`} style={{backgroundImage:`url('${path}')`}} onClick={()=>handleImageClick(path)}></div></li>
+							{img.map((path)=>(
+								<li key={path}><div className={`thumbnail ${path === selected ? 'img-selected' : ''}`} style={{backgroundImage:`url('${path}')`}} onClick={()=>setSelected(path)}></div></li>
 							))}
-							
+							{video.map((path,index)=>(
+								<li key={path}>
+									<div
+										className={`thumbnail thumbnail-video ${path === selected ? 'img-selected' : ''}`}
+										style={{backgroundImage:`url('${videoImg}')`}}
+										onClick={()=>setSelected(path)}
+										role="button"
+										tabIndex={0}
+										onKeyDown={(e)=>{ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelected(path); } }}
+										aria-label={`Play the ${title} demo video${video.length > 1 ? ` ${index + 1}` : ''}`}
+										title="Demo video"
+									></div>
+								</li>
+							))}
 						</ul>
 					</div>
 				</div>

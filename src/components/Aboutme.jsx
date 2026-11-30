@@ -34,7 +34,8 @@ function Aboutme() {
             <p className="cs-text">
               A software engineer specializing in engineering software development and BIM/CAD
               automation. I build desktop and web applications, AEC API integrations across Revit,
-              AutoCAD, Civil3D, and Tekla, and AI-assisted engineering workflows — turning
+              AutoCAD, Civil3D, and Tekla, cloud pipelines on Autodesk Platform Services, and
+              AI-assisted engineering workflows — including AI agents inside Revit — turning
               repetitive design and detailing work into reliable, automated software solutions.
             </p>
             <h4 className="cs-expertise-label">Areas of Expertise</h4>

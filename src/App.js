@@ -9,6 +9,7 @@ import Aboutme from './components/Aboutme';
 import WebApps from './components/WebApps';
 import BimSoftware from './components/BimSoftware';
 import AIProjects from './components/AIProjects';
+import RevitAPS from './components/RevitAPS';
 import AskMyAI from './components/AskMyAI';
 import './css/App.css';
 
@@ -24,6 +25,7 @@ function Footer() {
           <Link to="/Projects">Projects</Link>
           <Link to="/WebApps">Web Apps</Link>
           <Link to="/BIMSoftware">BIM Software</Link>
+          <Link to="/RevitAPS">Revit &amp; APS</Link>
           <Link to="/AIProjects">AI Projects</Link>
           <Link to="/Contact">Contact</Link>
           <a href="https://github.com/troyyu527" target="_blank" rel="noreferrer noopener">GitHub</a>
@@ -48,6 +50,7 @@ function App() {
             <Route path="/Projects" exact element={<Projects />} />
             <Route path="/WebApps" exact element={<WebApps />} />
             <Route path="/BIMSoftware" exact element={<BimSoftware />} />
+            <Route path="/RevitAPS" exact element={<RevitAPS />} />
             <Route path="/AIProjects" exact element={<AIProjects />} />
             {/* old link to the removed 3D viewer page */}
             <Route path="/3Dsample" element={<Navigate to="/BIMSoftware" replace />} />

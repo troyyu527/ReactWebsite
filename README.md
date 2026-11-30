@@ -2,8 +2,8 @@
 
 The personal portfolio and résumé site for **Hao "Troy" Yu**, Software Engineer /
 BIM & CAD Automation Developer. It presents professional experience, engineering
-(BIM) project work, self-built web apps, BIM desktop software and AI projects,
-and a contact route, as a single-page React app — with an **Ask my AI** button
+(BIM) project work, self-built web apps, BIM desktop software, Revit API and
+Autodesk Platform Services tools, AI projects, and a contact route, as a single-page React app — with an **Ask my AI** button
 that opens Troy's AI career assistant.
 
 **Live:** <https://troyyu527.github.io/ReactWebsite>
@@ -19,6 +19,7 @@ that opens Troy's AI career assistant.
 | `/Projects` | BIM Projects | AEC/construction work: LaGuardia, Kosciuszko Bridge, Goethals Bridge, and others, with photo and video galleries |
 | `/WebApps` | Web Apps | Self-built software: UNO Multiplayer, VisualAlgo, Hide & Seek |
 | `/BIMSoftware` | BIM Software | Windows desktop tools for IFC / openBIM: IFC Viewer, Engineering Model QA |
+| `/RevitAPS` | Revit & APS | Troy BIM Tools: five Revit 2025 add-ins (Revit BIM AI Agent, Model Health Checker, Parameter Sync Pro, Auto-Sheet Generator, Smart Auto-Dimensioner) and BIM Health Cloud on Autodesk Platform Services, each with screenshots and a demo video |
 | `/AIProjects` | AI Projects | LLM and agent projects: AI Career Assistant, BIM AI Agent |
 | `/Contact` | Contact | Form that composes a pre-filled email via `mailto:` |
 
@@ -73,16 +74,17 @@ asset paths and the router `basename` resolve correctly under `/ReactWebsite/`.
 ```
 public/
   download/TroyYu_Resume.pdf   downloadable résumé (linked from /Resume)
-  img/ , video/                project media for the galleries
+  img/ , video/                project media for the galleries (img/Revit, video/revit: Revit & APS)
 src/
   App.js                       routes and layout
-  projectData.js               ALL project content (BIM + web apps)
+  projectData.js               ALL project content (every gallery)
   components/
     Aboutme.jsx                landing page
     Resume.jsx                 résumé content
     Projects.jsx               BIM gallery      (reads projectDataBIM)
     WebApps.jsx                web app gallery  (reads projectDataCS)
     BimSoftware.jsx            BIM software     (reads projectDataBIMSoftware)
+    RevitAPS.jsx               Revit & APS      (reads projectDataRevit)
     AIProjects.jsx             AI projects      (reads projectDataAI)
     AskMyAI.jsx                "Ask my AI" button → AI career assistant
     Contact.jsx                contact form (mailto)
@@ -90,22 +92,26 @@ src/
     Slide.jsx / CSlide.jsx     image & content carousels
   css/                         SCSS sources and compiled CSS
   profile/                     photos and icons
-TroyYu_Resume_2026.txt         résumé source text (not published — outside public/)
+TroyYu_Resume_2026.txt         plain-text copy of the PDF résumé (not published — outside public/)
 ```
 
 ## Updating content
 
 - **Projects** — edit [`src/projectData.js`](src/projectData.js).
   `projectDataBIM` feeds `/Projects`, `projectDataCS` feeds `/WebApps`,
-  `projectDataBIMSoftware` feeds `/BIMSoftware` and `projectDataAI` feeds
-  `/AIProjects`. Image paths are relative to `public/`. Optional fields:
-  `status` (a badge such as "In progress"), `linkLabel` (button text instead of
-  ENTER), `linkNote` (shown when there's no link), `backup` (a second link) and
-  `source` (a "Source code: GitHub" link).
+  `projectDataBIMSoftware` feeds `/BIMSoftware`, `projectDataRevit` feeds
+  `/RevitAPS` and `projectDataAI` feeds `/AIProjects`. Image paths are relative
+  to `public/`. Optional fields: `status` (a badge such as "In progress"),
+  `linkLabel` (button text instead of ENTER), `linkNote` (shown when there's no
+  link), `backup` (a second link), `source` (a "Source code: GitHub" link) and
+  `video` (a list of `.mp4` paths, shown as play thumbnails after the images —
+  both `Slide.jsx` and `CSlide.jsx` support it).
 - **Résumé (page)** — edit [`src/components/Resume.jsx`](src/components/Resume.jsx).
-- **Résumé (PDF)** — regenerate from `TroyYu_Resume_2026.txt` and replace
-  `public/download/TroyYu_Resume.pdf`. Keep the two in step; the page and the
-  download are separate sources.
+  The page is the detailed version; the PDF is the two-page Software Engineer
+  résumé.
+- **Résumé (PDF)** — built by Troy's résumé build script (kept locally, outside
+  this repository); copy the result to `public/download/TroyYu_Resume.pdf` and
+  refresh `TroyYu_Resume_2026.txt` from it.
 
 ## Housekeeping notes
 

@@ -484,6 +484,32 @@ body {
 /* ============================================================
    Responsive
    ============================================================ */
+/* Eight menu links: the bar's content is capped at --maxw (75rem), so tighten them on every desktop
+   width to keep them on one row of the fixed bar. */
+@media only screen and (min-width: 48.01rem) {
+  .menubar .link {
+    padding: 8px 9px;
+    font-size: 0.78rem;
+    letter-spacing: 0.02em;
+  }
+  .menubar .link::after {
+    left: 9px;
+    right: 9px;
+  }
+}
+@media only screen and (min-width: 48.01rem) and (max-width: 75rem) {
+  .menubar .brand .brand-role {
+    display: none;
+  }
+  .menubar .link {
+    padding: 7px 7px;
+    font-size: 0.74rem;
+  }
+  .menubar .link::after {
+    left: 7px;
+    right: 7px;
+  }
+}
 @media only screen and (max-width: 64rem) {
   .resume .con .main-con {
     grid-template-columns: 1fr;
@@ -513,4 +539,72 @@ body {
     padding: 6px 9px;
     font-size: 0.75rem;
   }
+}
+
+/* ----- Resume: headline, summary, role intros, sub-heads and project groups ----- */
+.resume .resume-headline {
+  text-align: center;
+  font-weight: 700;
+  font-size: clamp(0.95rem, 1.6vw, 1.1rem);
+  letter-spacing: 0.04em;
+  color: var(--navy-800);
+  margin-top: 0.4rem;
+}
+.resume .resume-summary {
+  line-height: 1.75;
+  font-size: 0.98rem;
+  color: var(--bodyTextColor);
+  margin-bottom: 0.9rem;
+}
+.resume .resume-summary:last-child {
+  margin-bottom: 0;
+}
+.resume .resume-summary b {
+  color: var(--headerColor);
+  font-weight: 700;
+}
+.resume .con .main-con .second-con .role-intro {
+  line-height: 1.65;
+  font-size: 0.92rem;
+  color: var(--bodyTextColor);
+  margin-bottom: 0.9rem;
+}
+.resume .con .main-con .second-con .role-note {
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--muted);
+  margin-top: 0.4rem;
+}
+.resume .con .main-con .second-con .sub-head {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 1rem 0 0.55rem;
+}
+.resume .con .main-con .second-con .sub-head:first-of-type {
+  margin-top: 0.2rem;
+}
+.resume .con .group-head {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--navy-800);
+  background: var(--accent-soft);
+  border-radius: 8px;
+  padding: 0.55rem 0.9rem;
+  margin: 1.6rem 0 0.4rem;
+}
+.resume .con .group-head:first-of-type {
+  margin-top: 0;
+}
+.resume .con .group-head a,
+.resume .con .main-con .second-con a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.resume .con .group-head + .main-con {
+  border-top: none;
 }
