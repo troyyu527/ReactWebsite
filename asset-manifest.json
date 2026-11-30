@@ -1,16 +1,16 @@
 {
   "files": {
     "main.css": "/ReactWebsite/static/css/main.669bd0e3.css",
-    "main.js": "/ReactWebsite/static/js/main.4a9cecc7.js",
+    "main.js": "/ReactWebsite/static/js/main.23098ae5.js",
     "static/media/profile_photo.PNG": "/ReactWebsite/static/media/profile_photo.8922c7992404933002ad.PNG",
     "static/media/linkedin_icon.png": "/ReactWebsite/static/media/linkedin_icon.9aba105bebf1bc8f6921.png",
     "static/media/github_icon.png": "/ReactWebsite/static/media/github_icon.78530df35b5eb8508896.png",
     "index.html": "/ReactWebsite/index.html",
     "main.669bd0e3.css.map": "/ReactWebsite/static/css/main.669bd0e3.css.map",
-    "main.4a9cecc7.js.map": "/ReactWebsite/static/js/main.4a9cecc7.js.map"
+    "main.23098ae5.js.map": "/ReactWebsite/static/js/main.23098ae5.js.map"
   },
   "entrypoints": [
     "static/css/main.669bd0e3.css",
-    "static/js/main.4a9cecc7.js"
+    "static/js/main.23098ae5.js"
   ]
 }
