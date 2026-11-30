@@ -30,7 +30,7 @@ RELEVANT EXPERIENCE
 BlueScope Buildings North America, Inc. • Kansas City, MO, USA
 Software Engineer (Contract via Innova Solutions)	01/2026 – 06/2026
     • Built Tekla Structures plugins for BlueScope's in-house, model-driven design platform in C#, .NET and WPF/MVVM on the Tekla Open API: UIs whose ViewModels enforce input-format and structural-rule validation before data reaches the model, and API-driven automation of steel-building design and detailing steps.
-    • Owned the UI side of migrating legacy plugins onto the next-generation platform: redesigned validation and screens, and refactored ViewModels and bindings into reusable components.
+    • Contributed to migrating legacy plugins onto the next-generation platform, mainly on the UI side: helped redesign validation and screens and refactor ViewModels and bindings into reusable components.
     • Trained through BlueScope's AI-development program and used Copilot and LLMs daily in production; built a library of reusable prompts and skills that let legacy plugins be migrated much faster than by hand, with every generated change reviewed before merge, in an Agile Scrum team (Azure DevOps, Git).
 
 AECOM • New York, NY, USA
