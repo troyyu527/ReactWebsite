@@ -47,7 +47,7 @@ BIM Engineer	10/2014 – 12/2022
 
 SELECTED AI & SOFTWARE PROJECTS
 
-Revit BIM AI Agent  |  C#, .NET 8, Revit API, MCP, Ollama, SQLite FTS5 + embeddings	2026
+Revit AI Agent  |  C#, .NET 8, Revit API, MCP, Ollama, SQLite FTS5 + embeddings	2026
     • Offline AI assistant inside Revit 2025 built as two processes: the add-in (WPF pane, Revit API through an ExternalEvent queue) and an Agent Host with the model client and the project's own MCP server, linked by a named pipe, so the pane and any MCP client call the same Revit tools; no AI libraries load into Revit.
     • Engineer in the loop: a router with JSON-schema output picks the intent and at most 6 tools; code, not the model, resolves grids, types and units. Every change is a ChangePlan drawn in the view and applied only on Apply, as one undo step. 95% correct (96% tool choice and arguments) on a 65-case eval set with qwen3:8b; building-code answers cite section and page from a local hybrid index over 168 NYC code PDFs.
 BIM Health Cloud + Model Health Checker  |  Autodesk Platform Services, TypeScript, React, Fastify, C#	2026

@@ -19,7 +19,7 @@ that opens Troy's AI career assistant.
 | `/Projects` | BIM Projects | AEC/construction work: LaGuardia, Kosciuszko Bridge, Goethals Bridge, and others, with photo and video galleries |
 | `/WebApps` | Web Apps | Self-built software: UNO Multiplayer, VisualAlgo, Hide & Seek |
 | `/BIMSoftware` | BIM Software | Windows desktop tools for IFC / openBIM: IFC Viewer, Engineering Model QA |
-| `/RevitAPS` | Revit & APS | Troy BIM Tools: five Revit 2025 add-ins (Revit BIM AI Agent, Model Health Checker, Parameter Sync Pro, Auto-Sheet Generator, Smart Auto-Dimensioner) and BIM Health Cloud on Autodesk Platform Services, each with screenshots and a demo video |
+| `/RevitAPS` | Revit & APS | Troy BIM Tools: five Revit 2025 add-ins (Revit AI Agent, Model Health Checker, Parameter Sync Pro, Auto-Sheet Generator, Smart Auto-Dimensioner) and BIM Health Cloud on Autodesk Platform Services, each with screenshots and a demo video |
 | `/AIProjects` | AI Projects | LLM and agent projects: AI Career Assistant, BIM AI Agent |
 | `/Contact` | Contact | Form that composes a pre-filled email via `mailto:` |
 

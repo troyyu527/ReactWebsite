@@ -164,7 +164,7 @@ function Resume() {
 
           <div className='main-con'>
             <div className='first-con'>
-              <p>Revit BIM AI Agent</p>
+              <p>Revit AI Agent</p>
               <p>C#, .NET 8, Revit API, MCP, Ollama, SQLite FTS5 + embeddings</p>
             </div>
             <div className='second-con'>

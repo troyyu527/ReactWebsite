@@ -225,7 +225,7 @@ export const projectDataBIMSoftware = [
 const REVIT_NOTE = "Revit 2025 add-in (C#, .NET 8) · source code on request";
 export const projectDataRevit = [
   {
-    title: "Revit BIM AI Agent",
+    title: "Revit AI Agent",
     des: "An AI assistant inside Revit that runs fully offline — a local model, its own MCP server, and every change previewed before it is applied",
     linkNote: "Revit 2025 add-in (C#, .NET 8) with a local model (Ollama) · source code on request",
     jobs: [
@@ -235,12 +235,12 @@ export const projectDataRevit = [
       "NYC Building Code answers from a local hybrid index (SQLite FTS5 + embeddings over 168 PDFs) with section and page citations checked against what was retrieved; geometry checks for wheelchair turning space and door clearances drawn in the view.",
     ],
     img: [
-      "./img/Revit/RevitBimAiAgent/change-preview.png",
-      "./img/Revit/RevitBimAiAgent/code-citation.png",
-      "./img/Revit/RevitBimAiAgent/turning-space.png",
-      "./img/Revit/RevitBimAiAgent/read-isolate.png",
+      "./img/Revit/RevitAiAgent/change-preview.png",
+      "./img/Revit/RevitAiAgent/code-citation.png",
+      "./img/Revit/RevitAiAgent/turning-space.png",
+      "./img/Revit/RevitAiAgent/read-isolate.png",
     ],
-    video: ["./video/revit/RevitBimAiAgent.mp4"],
+    video: ["./video/revit/RevitAiAgent.mp4"],
   },
   {
     title: "BIM Health Cloud",
