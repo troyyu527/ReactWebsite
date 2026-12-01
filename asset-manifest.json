@@ -1,16 +1,16 @@
 {
   "files": {
-    "main.css": "/ReactWebsite/static/css/main.669bd0e3.css",
-    "main.js": "/ReactWebsite/static/js/main.b2eba744.js",
+    "main.css": "/ReactWebsite/static/css/main.41422d4a.css",
+    "main.js": "/ReactWebsite/static/js/main.b7c9daed.js",
     "static/media/profile_photo.PNG": "/ReactWebsite/static/media/profile_photo.8922c7992404933002ad.PNG",
     "static/media/linkedin_icon.png": "/ReactWebsite/static/media/linkedin_icon.9aba105bebf1bc8f6921.png",
     "static/media/github_icon.png": "/ReactWebsite/static/media/github_icon.78530df35b5eb8508896.png",
     "index.html": "/ReactWebsite/index.html",
-    "main.669bd0e3.css.map": "/ReactWebsite/static/css/main.669bd0e3.css.map",
-    "main.b2eba744.js.map": "/ReactWebsite/static/js/main.b2eba744.js.map"
+    "main.41422d4a.css.map": "/ReactWebsite/static/css/main.41422d4a.css.map",
+    "main.b7c9daed.js.map": "/ReactWebsite/static/js/main.b7c9daed.js.map"
   },
   "entrypoints": [
-    "static/css/main.669bd0e3.css",
-    "static/js/main.b2eba744.js"
+    "static/css/main.41422d4a.css",
+    "static/js/main.b7c9daed.js"
   ]
 }
