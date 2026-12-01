@@ -120,6 +120,7 @@
 }
 
 /* CSlide "ENTER" link */
+.proj-info .cs-enter,
 .proj-info nav {
   display: inline-flex;
   align-items: center;
@@ -135,10 +136,13 @@
   border-radius: 9px;
   transition: background-color 0.2s, transform 0.2s;
 }
+.proj-info .cs-enter:hover,
 .proj-info nav:hover {
   background: var(--accent);
   transform: translateY(-1px);
 }
+.proj-info .cs-enter,
+.proj-info .cs-enter b,
 .proj-info nav a,
 .proj-info nav b {
   color: #fff;
@@ -232,13 +236,6 @@
   background: #0f1a2b;
 }
 
-/* The video thumbnail uses the site's play icon (src/video.png). */
-.proj-cs .thumbnail-video {
-  background-size: 60%;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-color: #1b2a41;
-}
 .proj-cs .thumbnail-video:focus-visible {
   outline: 2px solid var(--accent, #2f6fdb);
   outline-offset: 2px;

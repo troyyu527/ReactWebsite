@@ -1,5 +1,5 @@
 import React,{useState} from 'react';
-import videoImg from "../video.png";
+import { posterOf } from "./videoPoster";
 
 export const CSlide = ({ project, className = "" }) => {
 	const title = project.title;
@@ -37,7 +37,7 @@ export const CSlide = ({ project, className = "" }) => {
 								<li key={path}>
 									<div
 										className={`thumbnail thumbnail-video ${path === selected ? 'img-selected' : ''}`}
-										style={{backgroundImage:`url('${videoImg}')`}}
+										style={{backgroundImage:`url('${posterOf(path)}')`}}
 										onClick={()=>setSelected(path)}
 										role="button"
 										tabIndex={0}
@@ -55,16 +55,17 @@ export const CSlide = ({ project, className = "" }) => {
 				<div className="title">
 					<h1>{title}{project.status && <span className="cs-status">{project.status}</span>}</h1>
 					<div>{des}</div>
+					{/* Same links on every card: ENTER for a live app, then the source code on GitHub. */}
 					{link ? (
-						<nav style={{marginTop:"3rem"}}>➔<a href={link} target="_blank" rel="noreferrer noopener"><b>{project.linkLabel || "ENTER"}</b></a></nav>
+						<a className="cs-enter" href={link} target="_blank" rel="noreferrer noopener">➔ <b>ENTER</b></a>
 					) : (
 						project.linkNote && <p className="cs-note">{project.linkNote}</p>
 					)}
-					{project.backup && (
-						<p className="cs-backup">Backup: <a href={project.backup.link} target="_blank" rel="noreferrer noopener">{project.backup.label} ↗</a></p>
-					)}
 					{project.source && (
 						<p className="cs-backup">Source code: <a href={project.source} target="_blank" rel="noreferrer noopener">GitHub ↗</a></p>
+					)}
+					{project.backup && (
+						<p className="cs-backup">Backup: <a href={project.backup.link} target="_blank" rel="noreferrer noopener">{project.backup.label} ↗</a></p>
 					)}
 				</div>
 				<div className="description">

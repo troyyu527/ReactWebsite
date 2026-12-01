@@ -33,3 +33,38 @@
 .img-selected:hover {
   transform: translateY(-2px);
 }
+
+/* Video thumbnail: a still from the video, darkened a little, with a white play button
+   in the middle and a "VIDEO" tag, so it reads as a video on every page. */
+.thumbnail-video {
+  position: relative;
+  overflow: hidden;
+  background-color: #1b2a41;
+}
+.thumbnail-video::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 20, 35, 0.28);
+  transition: background-color 0.2s;
+}
+.thumbnail-video::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 42%;
+  max-width: 46px;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23d62f2f'/%3E%3C/svg%3E") center / 62% no-repeat;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s;
+}
+.thumbnail-video:hover::before {
+  background: rgba(10, 20, 35, 0.1);
+}
+.thumbnail-video:hover::after {
+  transform: translate(-50%, -50%) scale(1.1);
+}

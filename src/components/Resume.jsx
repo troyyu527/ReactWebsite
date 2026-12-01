@@ -138,20 +138,6 @@ function Resume() {
               </ul>
             </div>
           </div>
-
-          <div className='main-con'>
-            <div className='first-con'>
-              <h3>2011 - 2012</h3>
-              <p>Combat Engineering Leading Sergeant</p>
-              <p>Taiwan Army – 6th Regiment, 53rd Engineering Corps</p>
-              <p>Taoyuan, Taiwan</p>
-            </div>
-            <div className='second-con'>
-              <ul>
-                <li>Military service between my bachelor's degree and my master's at Columbia University.</li>
-              </ul>
-            </div>
-          </div>
         </div>
 
         {/* ---------------- Selected Software Projects ---------------- */}
@@ -303,7 +289,7 @@ function Resume() {
         {/* ---------------- Education ---------------- */}
         <div className='con'>
           <div className='line-con'>
-            <h2>Education &amp; Training</h2>
+            <h2>Education</h2>
           </div>
           <div className='main-con'>
             <div className='first-con'>
@@ -325,17 +311,6 @@ function Resume() {
             <div className='second-con edu'>
               <p>Bachelor of Science</p>
               <p>Harbor &amp; River Engineering</p>
-            </div>
-          </div>
-          <div className='main-con'>
-            <div className='first-con'>
-              <h3>2026</h3>
-              <p>AI training</p>
-              <p>Udemy (Ed Donner)</p>
-            </div>
-            <div className='second-con edu'>
-              <p>LLM Engineering; Agentic AI Engineering</p>
-              <p>OpenAI Agents SDK, CrewAI, LangGraph, AutoGen, MCP, Gradio, Hugging Face</p>
             </div>
           </div>
         </div>

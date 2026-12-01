@@ -1,5 +1,5 @@
 import React,{useState,useEffect} from 'react';
-import videoImg from "../video.png";
+import { posterOf } from "./videoPoster";
 export const Slide = ({ project }) => {
 	const title = project.title;
 	const client = project.client;
@@ -63,10 +63,11 @@ export const Slide = ({ project }) => {
                 video.map((path, index) => (
                   <li key={index}>
                     <div
-                      className={`thumbnail ${
+                      className={`thumbnail thumbnail-video ${
                         path === selectedVideo && isVideoSelected ? 'img-selected' : ''
                       }`}
-                      style={{ backgroundImage: `url('${videoImg}')` }}
+                      style={{ backgroundImage: `url('${posterOf(path)}')` }}
+                      title="Demo video"
                       onClick={() => handleImageClick(path)}
                     ></div>
                   </li>

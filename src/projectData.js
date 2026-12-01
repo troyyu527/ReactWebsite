@@ -128,7 +128,8 @@ export const projectDataCS = [
   {
     title: "UNO Multiplayer Web Game",
     des: "Real-time online UNO built with React, TypeScript, and Cloudflare Workers — play friends by room code, or three AI opponents",
-    link: "http://troyyu527.github.io/uno-web-game",
+    link: "https://troyyu527.github.io/uno-web-game",
+    source: "https://github.com/troyyu527/uno-web-game",
     jobs: [
       "Built real-time multiplayer on Cloudflare Durable Objects and WebSockets: 4-digit room codes, live presence, and reconnect — a single-writer authority model keeps every client in step while the game rules run in the browser.",
       "Kept the table playing through disconnects — an abandoned seat passes to the AI, and a latecomer can drop into it mid-game.",
@@ -143,11 +144,13 @@ export const projectDataCS = [
       "./img/CS/UNO/draw-4-pen.png",
       "./img/CS/UNO/game-pause.png",
     ],
+    video: ["./video/web/UnoWebGame.mp4"],
   },
   {
     title: "Visualization of Data Structures & Sorting Algorithms",
     des: "Animated walkthroughs of 8 data structures and 6 sorting algorithms, D3.js-driven and installable offline",
-    link: "http://troyyu527.github.io/visual-algo",
+    link: "https://troyyu527.github.io/visual-algo",
+    source: "https://github.com/troyyu527/visual-algo",
     jobs: [
       "Animated eight data structures — array, linked list, stack, queue, hash table, binary search tree, heap, and graph — each stepping through its own insert, search, and delete operations.",
       "Visualized six sorting algorithms (bubble, insertion, selection, merge, quick, heap) with live comparison and swap animations, plus a 3D force-directed graph explorer.",
@@ -160,11 +163,13 @@ export const projectDataCS = [
       "./img/CS/Visual-Data/algo-heapsort.png",
       "./img/CS/Visual-Data/algo-quicksort.png",
     ],
+    video: ["./video/web/VisualAlgo.mp4"],
   },
   {
     title: "Hide & Seek Pathfinding Visualizer",
     des: "Race six pathfinding algorithms across a weighted grid and see which one actually suits the map",
-    link: "http://troyyu527.github.io/hidenseek",
+    link: "https://troyyu527.github.io/hidenseek",
+    source: "https://github.com/troyyu527/hidenseek",
     jobs: [
       "Implemented six search algorithms — Dijkstra, A*, BFS, DFS, Greedy best-first, and bidirectional search — animated cell by cell as they explore.",
       "Built a comparison mode that races them on the same map and plots cost against cells explored, recommending the best fit by a lexicographic rule: optimal route first, then least work.",
@@ -176,6 +181,7 @@ export const projectDataCS = [
       "./img/CS/HideNSeek/seek.png",
       "./img/CS/HideNSeek/maze.png",
     ],
+    video: ["./video/web/HideNSeek.mp4"],
   },
   
 ]
@@ -185,8 +191,8 @@ export const projectDataBIMSoftware = [
   {
     title: "IFC Viewer",
     des: "A Windows desktop viewer for IFC building models — 3D view, picking, properties and an object tree",
-    link: "https://github.com/troyyu527/IFCViewer",
-    linkLabel: "GITHUB",
+    linkNote: "Windows desktop app (C#, WPF, xBIM)",
+    source: "https://github.com/troyyu527/IFCViewer",
     jobs: [
       "Built in C# / WPF (MVVM) on xBIM: opens IFC2x3 and IFC4 files from small samples to several hundred MB on a background thread, in the file's own colors with Revit-style category defaults.",
       "Rendered with HelixToolkit (DirectX 11): orbit, pan and zoom, click and Ctrl+click picking with a blue highlight, isolate / hide / reset, and an object tree linked both ways with the 3D selection.",
@@ -199,12 +205,13 @@ export const projectDataBIMSoftware = [
       "./img/BIM-Software/IfcViewer/hvac.png",
       "./img/BIM-Software/IfcViewer/house.png",
     ],
+    video: ["./video/bim-software/IfcViewer.mp4"],
   },
   {
     title: "Engineering Model QA",
     des: "A Windows desktop workbench that checks IFC4 models against rule profiles and compares two revisions — Resolved, Persistent or New",
-    link: "https://github.com/troyyu527/EngineeringModelQA",
-    linkLabel: "GITHUB",
+    linkNote: "Windows desktop app (C#, WPF, xBIM)",
+    source: "https://github.com/troyyu527/EngineeringModelQA",
     jobs: [
       "Model Check: five rule types — required property, unique value, naming pattern, material and storey assigned — run on a background thread with progress and cancel; findings show expected vs. observed values and guidance.",
       "Revision Compare: elements match by IFC GlobalId and findings by rule, GlobalId and a stable condition key, so a finding on a deleted element is never counted as resolved.",
@@ -216,6 +223,7 @@ export const projectDataBIMSoftware = [
       "./img/BIM-Software/EngineeringModelQA/structural-check.png",
       "./img/BIM-Software/EngineeringModelQA/settings.png",
     ],
+    video: ["./video/bim-software/EngineeringModelQA.mp4"],
   },
 ]
 
@@ -345,6 +353,7 @@ export const projectDataAI = [
     title: "AI Career Assistant",
     des: "Ask my AI twin about my career — a RAG chatbot over my own knowledge base, with sources and project media",
     link: "https://troyyu527.github.io/MyAIPersona/",
+    source: "https://github.com/troyyu527/MyAIPersona",
     backup: { label: "Hugging Face version (Python, Gradio)", link: "https://troy0527-troy-ai-persona.hf.space" },
     jobs: [
       "Built retrieval-augmented generation (RAG) over a curated knowledge base of my career: questions are rewritten with the conversation, searched in a vector index, and answered in my voice from the retrieved facts only.",
@@ -356,6 +365,7 @@ export const projectDataAI = [
       "./img/AI/AIAssistant/answer-media.png",
       "./img/AI/AIAssistant/portfolio-panel.png",
     ],
+    video: ["./video/ai/AICareerAssistant.mp4"],
   },
   {
     title: "BIM AI Agent",
@@ -374,5 +384,6 @@ export const projectDataAI = [
       "./img/AI/BimAiAgent/report.jpg",
       "./img/AI/BimAiAgent/documents.jpg",
     ],
+    video: ["./video/ai/BimAiAgent.mp4"],
   },
 ]
