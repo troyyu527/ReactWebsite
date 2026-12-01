@@ -258,10 +258,10 @@ export const projectDataRevit = [
     linkNote: "Web app on Autodesk Platform Services (TypeScript, React) · runs locally",
     source: REVIT_REPO + "BimHealthCloud",
     jobs: [
-      "Autodesk Platform Services pipeline: model upload, Model Derivative translation (SVF2), and Design Automation for Revit 2025 running the Model Health Checker's own C# engine headless — one engine, two hosts.",
-      "Dashboard with the APS Viewer: every element colored by its worst issue; clicking an issue isolates and zooms to its element (issues map to Viewer elements by Revit UniqueId).",
-      "Score trend combining cloud scans and desktop scans imported from the add-in, with one JSON Schema checked in both C# and TypeScript.",
-      "The server keeps the APS secret, meters every paid call against a monthly budget and blocks a job before anything is charged.",
+      "Upload a Revit model and Autodesk Platform Services prepares it for viewing and runs the Model Health Checker's own C# engine in Revit 2025 in the cloud — one checking engine on the desktop and in the cloud.",
+      "Dashboard with a 3D model viewer: every element colored by its worst issue; clicking an issue isolates and zooms to its element.",
+      "Score trend combining cloud scans and desktop scans imported from the add-in, in one shared result format.",
+      "Cost control: every paid cloud call is counted against a monthly budget, and a job is blocked before anything is charged.",
     ],
     img: [
       "./img/Revit/BimHealthCloud/dashboard.png",
