@@ -2,7 +2,7 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 
 // The web résumé is the detailed version. The DOWNLOAD RESUME button gives the two-page
-// Software Engineer PDF (public/download/TroyYu_Resume.pdf), which is a shorter selection of this page.
+// BIM Software Engineer PDF (public/download/TroyYu_Resume.pdf), which is a shorter selection of this page.
 function Resume() {
   return (
     <div className='page'>

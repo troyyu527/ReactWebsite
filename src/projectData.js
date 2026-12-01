@@ -221,13 +221,15 @@ export const projectDataBIMSoftware = [
 
 // Revit & APS page — Troy BIM Tools: Revit 2025 add-ins and an Autodesk Platform Services app.
 // Demos were recorded in Revit 2025 (Viewer mode) on Autodesk's Snowdon Towers sample models.
-// The repository isn't public yet: `linkNote` until it is, then add `source`.
-const REVIT_NOTE = "Revit 2025 add-in (C#, .NET 8) · source code on request";
+// Source code: the public TroyBimTools repository; each card's `source` links to its folder.
+const REVIT_NOTE = "Revit 2025 add-in (C#, .NET 8)";
+const REVIT_REPO = "https://github.com/troyyu527/TroyBimTools/tree/main/";
 export const projectDataRevit = [
   {
     title: "Revit AI Agent",
     des: "An AI assistant inside Revit that runs fully offline — a local model, its own MCP server, and every change previewed before it is applied",
-    linkNote: "Revit 2025 add-in (C#, .NET 8) with a local model (Ollama) · source code on request",
+    linkNote: "Revit 2025 add-in (C#, .NET 8) with a local model (Ollama)",
+    source: REVIT_REPO + "RevitAiAgent",
     jobs: [
       "Two processes in C#: the Revit add-in (WPF pane, Revit API through an ExternalEvent queue) and an Agent Host with the model client, an MCP server and code search, linked by a named pipe — no AI libraries load into Revit.",
       "A router with JSON-schema output picks the intent and at most 6 tools for a local qwen3:8b; code, not the model, resolves grids, types and units. 95% correct on a 65-case eval set (96% tool choice and arguments).",
@@ -245,7 +247,8 @@ export const projectDataRevit = [
   {
     title: "BIM Health Cloud",
     des: "Upload a Revit model, check it in the cloud with the desktop add-in's own engine, and see the issues in 3D",
-    linkNote: "Web app on Autodesk Platform Services (TypeScript, React, Fastify) · runs locally · source code on request",
+    linkNote: "Web app on Autodesk Platform Services (TypeScript, React, Fastify) · runs locally",
+    source: REVIT_REPO + "BimHealthCloud",
     jobs: [
       "Autodesk Platform Services pipeline: OSS upload, Model Derivative translation (SVF2), and Design Automation for Revit 2025 running the Model Health Checker's own C# engine headless — one engine, two hosts.",
       "Dashboard with the APS Viewer: every element colored by its worst issue; clicking an issue isolates and zooms to its element (issues map to Viewer elements by Revit UniqueId).",
@@ -264,6 +267,7 @@ export const projectDataRevit = [
     title: "Model Health Checker",
     des: "Rule-based model checks inside Revit with a health score, colors in the view and live re-checks as you edit",
     linkNote: REVIT_NOTE,
+    source: REVIT_REPO + "ModelHealthChecker",
     jobs: [
       "Rule engine driven by a JSON rule file plus Revit's own warnings: a whole-model scan of about 1,000 elements in under half a second, read-only, with a health score that counts each element once at its worst severity.",
       "Dockable WPF pane with filters, Locate (switches to a view that shows the element), temporary isolate and severity colors in the view that restore the user's own overrides.",
@@ -282,6 +286,7 @@ export const projectDataRevit = [
     title: "Parameter Sync Pro",
     des: "Revit parameters to Excel and back, with a difference preview and one undoable sync",
     linkNote: REVIT_NOTE,
+    source: REVIT_REPO + "ParameterSyncPro",
     jobs: [
       "Exports chosen instance and type parameters of chosen categories to Excel with ClosedXML (no Excel needed); parameters keyed by built-in id or shared GUID, so it works in any Revit language.",
       "Import shows every difference before anything changes — update, invalid value, read-only, not found, type conflict — computed by a pure C# diff with no Revit dependency.",
@@ -299,6 +304,7 @@ export const projectDataRevit = [
     title: "Auto-Sheet Generator",
     des: "Sheets with title blocks, parameters and placed views, made in batch from an Excel sheet list",
     linkNote: REVIT_NOTE,
+    source: REVIT_REPO + "AutoSheetGenerator",
     jobs: [
       "Validates every row of a sheet list against the project before anything is made: duplicates, numbers already used, characters Revit refuses (found by trying each one in Revit), missing title blocks.",
       "Live preview of an existing sheet inside the window with Revit's PreviewControl, and a layout sketch for new sheets from the same placement math the batch uses.",
@@ -317,6 +323,7 @@ export const projectDataRevit = [
     title: "Smart Auto-Dimensioner",
     des: "Dimension strings for a whole floor plan in one click: grids, columns, walls, doors and windows",
     linkNote: REVIT_NOTE,
+    source: REVIT_REPO + "SmartAutoDimensioner",
     jobs: [
       "Reads the plan, plans the strings in pure C# (grouped by direction and row, center-to-center and overall) and writes them as one Undo step: on a Snowdon Towers floor, 21 strings for grids and doors by default, or 129 with walls ticked, in about 2 s.",
       "Uses real references — grid lines, wall centerlines, door and window center planes — and reads every created dimension back to check it within 0.1 mm.",
