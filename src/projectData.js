@@ -131,10 +131,10 @@ export const projectDataCS = [
     link: "https://troyyu527.github.io/uno-web-game",
     source: "https://github.com/troyyu527/uno-web-game",
     jobs: [
-      "Built real-time multiplayer on Cloudflare Durable Objects and WebSockets: 4-digit room codes, live presence, and reconnect — a single-writer authority model keeps every client in step while the game rules run in the browser.",
+      "Built real-time multiplayer on Cloudflare Workers: 4-digit room codes, live presence, and reconnect — a single-writer authority model keeps every client in step while the game rules run in the browser.",
       "Kept the table playing through disconnects — an abandoned seat passes to the AI, and a latecomer can drop into it mid-game.",
       "Wrote the rules as a pure, immutable TypeScript engine driving a heuristic AI.",
-      "Rebuilt the client on Vite, React 18, TypeScript, Zustand, and Tailwind, with a backend-agnostic auth/save layer that runs on a Cloudflare Worker (D1) or falls back to localStorage."
+      "Rebuilt the client on Vite, React 18, TypeScript, and Tailwind, with a backend-agnostic auth/save layer that runs on a Cloudflare Worker (D1) or falls back to localStorage."
     ],
     img: [
       "./img/CS/UNO/main.png",
@@ -240,9 +240,9 @@ export const projectDataRevit = [
     source: REVIT_REPO + "RevitAiAgent",
     jobs: [
       "Two processes in C#: the Revit add-in (WPF pane, Revit API through an ExternalEvent queue) and an Agent Host with the model client, an MCP server and code search, linked by a named pipe — no AI libraries load into Revit.",
-      "A router with JSON-schema output picks the intent and at most 6 tools for a local qwen3:8b; code, not the model, resolves grids, types and units. 95% correct on a 65-case eval set (96% tool choice and arguments).",
-      "Changes are ChangePlans: drawn in the view with DirectContext3D and listed in a card, applied only on Apply as one undo step; the same tools serve any MCP client.",
-      "NYC Building Code answers from a local hybrid index (SQLite FTS5 + embeddings over 168 PDFs) with section and page citations checked against what was retrieved; geometry checks for wheelchair turning space and door clearances drawn in the view.",
+      "A router with JSON-schema output picks the intent and at most 6 tools for a local qwen3:8b; code, not the model, resolves grids, types and units.",
+      "Engineer in the loop: every change is previewed in the view with DirectContext3D and listed in a card, then applied only when the engineer clicks Apply, as one undo step; the same tools serve any MCP client.",
+      "NYC Building Code answers from a local hybrid index over 168 code PDFs with section and page citations checked against what was retrieved; geometry checks for wheelchair turning space and door clearances drawn in the view.",
     ],
     img: [
       "./img/Revit/RevitAiAgent/change-preview.png",
@@ -255,10 +255,10 @@ export const projectDataRevit = [
   {
     title: "BIM Health Cloud",
     des: "Upload a Revit model, check it in the cloud with the desktop add-in's own engine, and see the issues in 3D",
-    linkNote: "Web app on Autodesk Platform Services (TypeScript, React, Fastify) · runs locally",
+    linkNote: "Web app on Autodesk Platform Services (TypeScript, React) · runs locally",
     source: REVIT_REPO + "BimHealthCloud",
     jobs: [
-      "Autodesk Platform Services pipeline: OSS upload, Model Derivative translation (SVF2), and Design Automation for Revit 2025 running the Model Health Checker's own C# engine headless — one engine, two hosts.",
+      "Autodesk Platform Services pipeline: model upload, Model Derivative translation (SVF2), and Design Automation for Revit 2025 running the Model Health Checker's own C# engine headless — one engine, two hosts.",
       "Dashboard with the APS Viewer: every element colored by its worst issue; clicking an issue isolates and zooms to its element (issues map to Viewer elements by Revit UniqueId).",
       "Score trend combining cloud scans and desktop scans imported from the add-in, with one JSON Schema checked in both C# and TypeScript.",
       "The server keeps the APS secret, meters every paid call against a monthly budget and blocks a job before anything is charged.",
@@ -279,7 +279,7 @@ export const projectDataRevit = [
     jobs: [
       "Rule engine driven by a JSON rule file plus Revit's own warnings: a whole-model scan of about 1,000 elements in under half a second, read-only, with a health score that counts each element once at its worst severity.",
       "Dockable WPF pane with filters, Locate (switches to a view that shows the element), temporary isolate and severity colors in the view that restore the user's own overrides.",
-      "Live mode with Dynamic Model Update (IUpdater): an edit is re-checked in about a second — clearing a door type's Fire Rating adds its 14 doors as critical issues by themselves.",
+      "Live mode: an edit is re-checked in about a second — clearing a door type's Fire Rating adds its 14 doors as critical issues by themselves.",
       "Excel report and score trend; rules for architecture, structure and MEP; the same engine runs headless in the cloud (BIM Health Cloud).",
     ],
     img: [
@@ -357,7 +357,7 @@ export const projectDataAI = [
     backup: { label: "Hugging Face version (Python, Gradio)", link: "https://troy0527-troy-ai-persona.hf.space" },
     jobs: [
       "Built retrieval-augmented generation (RAG) over a curated knowledge base of my career: questions are rewritten with the conversation, searched in a vector index, and answered in my voice from the retrieved facts only.",
-      "Streams answers from a Cloudflare Worker (TypeScript, LangChain.js) on Workers AI and Vectorize, with source chips, project photos and simulation videos; guarded with rate limits, an origin allow-list and honest \"I don't know\" and NDA rules.",
+      "Streams answers from a Cloudflare Worker (TypeScript, LangChain.js) on Workers AI and Vectorize, with source chips, project photos and simulation videos; guarded with rate limits and honest \"I don't know\" and NDA rules.",
       "Embedded on this site as the \"Ask my AI\" button, loaded only when it is first opened so the portfolio itself stays fast."
     ],
     img: [
@@ -374,9 +374,9 @@ export const projectDataAI = [
     source: "https://github.com/troyyu527/BIM_AI_Agent",
     jobs: [
       "Multi-agent QA pipeline in LangGraph.js: a Planner picks the code topics for each model, then a Researcher, Rule Author, Checker and Reviewer turn the code text into checkable rules with verbatim quotes and graded severities. Clashes, fire door ratings and model data are checked deterministically.",
-      "Hybrid RAG over 168 official NYC code PDFs (7,045 chunks): Vectorize embeddings plus D1 full-text search, fused and reranked, with section, page and a PDF preview for every citation.",
+      "Hybrid RAG over 168 official NYC code PDFs (7,045 chunks): vector search plus full-text search, fused and reranked, with section, page and a PDF preview for every citation.",
       "Live AI assistant: a Supervisor routes each question to code search, the findings or the model data, then answers with evidence and drives the 3D view (highlight, isolate, show level). It advises on fixes and never edits the model.",
-      "React, Three.js and web-ifc in the browser; a Cloudflare Worker with Workers AI, Vectorize, D1 and Durable Objects on the free plan, with a daily AI budget guard, per-session limits and cached searches."
+      "React, Three.js and web-ifc in the browser; a Cloudflare Worker with Workers AI, Vectorize and D1 on the free plan, with a daily AI budget guard, per-session limits and cached searches."
     ],
     img: [
       "./img/AI/BimAiAgent/overview.jpg",

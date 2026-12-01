@@ -22,10 +22,9 @@ function Resume() {
           <p className='resume-summary'>
             Software engineer with <b>10+ years in the AEC industry</b>, including 6+ years leading BIM initiatives and
             4–5 years of hands-on software development. I design and ship software end to end: <b>C#/.NET</b> desktop
-            applications and <b>Revit, Civil 3D and Tekla API</b> automation, <b>Autodesk Platform Services</b> cloud
-            pipelines, and <b>TypeScript</b> web apps and services. I bring <b>LLMs into working software</b> — multi-agent
-            LangGraph workflows, hybrid RAG with verifiable citations, an AI agent inside Revit through a custom MCP
-            server, and evaluation against golden sets — while keeping deterministic code in charge of what must be
+            applications, <b>Revit, Civil 3D and Tekla API</b> automation, and <b>TypeScript</b> web apps and services. I
+            bring <b>LLMs into working software</b> — multi-agent LangGraph workflows, hybrid RAG with verifiable
+            citations and an AI agent inside Revit built on MCP — while keeping deterministic code in charge of what must be
             correct: LLMs read, plan and explain, code measures and decides, and every change waits for the user's
             approval.
           </p>
@@ -146,35 +145,21 @@ function Resume() {
             <h2>Selected Software Projects</h2>
           </div>
 
-          <h4 className='group-head'>Revit API &amp; Autodesk Platform Services — <Link to="/RevitAPS">screenshots and demo videos</Link></h4>
+          <h4 className='group-head'>Revit API — <Link to="/RevitAPS">screenshots and demo videos</Link></h4>
 
           <div className='main-con'>
             <div className='first-con'>
               <p>Revit AI Agent</p>
-              <p>C#, .NET 8, Revit API, MCP, Ollama, SQLite FTS5 + embeddings</p>
+              <p>C#, .NET 8, Revit API, MCP, Ollama, SQLite</p>
             </div>
             <div className='second-con'>
               <ul>
-                <li>Offline AI assistant inside Revit 2025, built as two processes: the add-in (WPF pane, Revit API through an ExternalEvent queue) and an Agent Host with the model client and the project's own MCP server, linked by a named pipe, so the pane and any MCP client call the same Revit tools — and no AI libraries load into Revit.</li>
-                <li>Engineer in the loop: a router with JSON-schema output picks the intent and at most 6 tools for a local qwen3:8b; code, not the model, resolves grids, types and units. Every change is a ChangePlan drawn in the view and applied only on Apply, as one undo step.</li>
-                <li>95% correct (96% tool choice and arguments) on a 65-case eval set. Building-code answers come from a local hybrid index (SQLite FTS5 + embeddings over 168 NYC code PDFs) with section and page citations checked against what was retrieved; wheelchair turning space and door clearances are computed in code and drawn in the view.</li>
+                <li><b>Offline AI assistant inside Revit 2025, built on MCP:</b> from plain-English requests it finds, selects and isolates elements, answers code questions, runs code checks and proposes four changes: <b>setting parameters, placing columns and walls on grids, and adding levels</b>.</li>
+                <li><b>Engineer in the loop:</b> the agent never edits the model by itself. Each change is previewed in the view; the engineer clicks <b>Apply</b> (one undo reverses it) or <b>Cancel</b>. <b>JSON-schema output</b> keeps the AI to the right tools, and plain code works out grids, types and units.</li>
+                <li><b>Building-code answers and checks:</b> answers come from a local hybrid index over <b>168 NYC code PDFs</b>, with every citation checked against what was retrieved; stair, door and accessibility-clearance checks are computed in code, not by the AI, and drawn in the view.</li>
               </ul>
             </div>
           </div>
-
-          <div className='main-con'>
-            <div className='first-con'>
-              <p>BIM Health Cloud + Model Health Checker</p>
-              <p>Autodesk Platform Services, TypeScript, React, Fastify, C#</p>
-            </div>
-            <div className='second-con'>
-              <ul>
-                <li>One QA engine, two hosts. Model Health Checker is a Revit add-in that scores a model against JSON rules and Revit's own warnings — about 1,000 elements in under half a second, live re-checks through Dynamic Model Update (IUpdater), severity colors in the view and an Excel report.</li>
-                <li>BIM Health Cloud runs the same C# engine headless in APS Design Automation for Revit: OSS upload, Model Derivative translation and an APS Viewer dashboard with issues colored and isolated by Revit UniqueId, a score trend across cloud and desktop scans, and every paid call metered against a monthly budget. Runs locally; nothing is deployed.</li>
-              </ul>
-            </div>
-          </div>
-
           <div className='main-con'>
             <div className='first-con'>
               <p>Revit Automation Suite</p>
@@ -182,43 +167,42 @@ function Resume() {
             </div>
             <div className='second-con'>
               <ul>
-                <li>Auto-Sheet Generator: validates every row of a sheet list against the project, then batch-creates sheets with title blocks, parameters and placed views (99 sheets with 20 views in under 40 s), with a live sheet preview and PDF/DWG export.</li>
-                <li>Parameter Sync Pro: Revit-to-Excel parameter round-trip with a full difference preview; only ticked changes are applied, in one undoable sync where a refused value rolls back alone.</li>
-                <li>Smart Auto-Dimensioner: dimension strings for a whole floor plan from real geometric references, each read back and checked within 0.1 mm; a live offset slider and tags so a rerun replaces only its own dimensions.</li>
+                <li><b>Auto-Sheet Generator:</b> validates a drawing register against the project, then batch-creates sheets with title blocks, parameters and placed views, with a live sheet preview and PDF/DWG export.</li>
+                <li><b>Parameter Sync Pro:</b> Revit ↔ Excel parameter round-trip with a full difference preview; only the ticked changes are applied, in one undoable sync where a refused value rolls back alone.</li>
+                <li><b>Smart Auto-Dimensioner:</b> dimensions a whole floor plan in one click, sorting grids, columns, walls, doors and windows into rows; a rerun replaces only its own dimensions, never the user's.</li>
+                <li><b>Model Health Checker:</b> scores a model against JSON rules and Revit's own warnings, colors issues by severity in the view, re-checks edits as you work and exports an Excel report.</li>
               </ul>
             </div>
           </div>
-
-          <h4 className='group-head'>AI &amp; LLM applications — <Link to="/AIProjects">details</Link></h4>
+          <h4 className='group-head'>AI &amp; LLM applications — <Link to="/AIProjects">details and demo videos</Link></h4>
 
           <div className='main-con'>
             <div className='first-con'>
-              <p>BIM AI Agent (live)</p>
-              <p>TypeScript, LangGraph.js, RAG, Cloudflare Workers AI, Vectorize, D1, Three.js, web-ifc</p>
+              <p>BIM AI Agent (web, live)</p>
+              <p>TypeScript, LangGraph.js, RAG, Cloudflare Workers AI, React, Three.js, web-ifc</p>
             </div>
             <div className='second-con'>
               <ul>
-                <li>Multi-agent QA pipeline that checks IFC building models against the NYC building codes: a Planner picks the code topics for each model, then a Researcher, Rule Author, Checker and Reviewer turn the code text into checkable rules with verbatim citations and graded severities; clashes, fire-door ratings and model data are checked deterministically.</li>
-                <li>Hybrid RAG over 168 official NYC code PDFs (7,045 chunks): vector and full-text search fused and reranked, every citation with section, page and a PDF preview. A live AI assistant routes each question to code search, the findings or the model data, answers with evidence and drives the 3D view; it advises on fixes and never edits the model.</li>
-                <li>Browser app (React, Three.js, web-ifc) on a Cloudflare Worker with Durable Objects streaming the agent steps; a daily AI budget guard, per-session limits and cached searches keep it on the free plan, and the same code runs locally on Ollama.</li>
+                <li><b>QA workflow (LangGraph, 4 AI agents):</b> the <b>Planner</b> picks the code topics to check; the <b>Researcher</b> turns each into search terms for the 168 code PDFs; the <b>Rule Author</b> writes each requirement as a checkable rule; and the <b>Reviewer</b> grades each finding and explains it with a fix hint. Plain code does all the measuring (clashes, fire doors, model data, rule checks), so the AI never decides pass or fail.</li>
+                <li><b>Report and 3D viewer with proof:</b> issues appear in a QA report and a 3D model viewer that colors them by severity and highlights each one, and every issue carries its evidence: code section, page, verbatim quote and a link to the source PDF.</li>
+                <li><b>Live AI assistant (LangGraph, 2 AI agents):</b> engineers search the codes or ask the assistant: the <b>Supervisor</b> routes each question to code search, findings or model data, and the <b>Writer</b> answers with citations and drives the 3D view; it advises on fixes, never edits the model.</li>
               </ul>
             </div>
           </div>
-
           <div className='main-con'>
             <div className='first-con'>
               <p>AI Career Assistant (live)</p>
-              <p>TypeScript, LangChain.js, Cloudflare Workers, Workers AI, Vectorize, React</p>
+              <p>TypeScript, LangChain.js, RAG, Cloudflare Workers AI, Vectorize, React</p>
             </div>
             <div className='second-con'>
               <ul>
-                <li>Production RAG assistant over a curated knowledge base of my career — the "Ask my AI" button on this site: questions are rewritten with the conversation, searched in a vector index and answered from the retrieved facts only, with streamed answers, source chips and project media; input validation, a CORS allow-list and per-IP rate limiting.</li>
-                <li>A 34-question golden set (including unanswerable questions) scores retrieval at MRR 0.84 and nDCG 0.87; removing the query rewrite from first questions cut median time to first token from 4.2 s to 0.98 s.</li>
+                <li><b>RAG assistant over my own career knowledge base</b> — the "Ask my AI" button on this site: each question is rewritten with the conversation, searched in a vector index and answered only from the retrieved facts, with an honest "I don't know" when the facts aren't there.</li>
+                <li><b>Answers with proof:</b> streamed replies with source chips for every fact, plus project photos and simulation videos shown right in the chat.</li>
+                <li><b>Safe to leave public:</b> input checks and per-visitor rate limits on a Cloudflare Worker; a second version runs in Python with Gradio on Hugging Face.</li>
               </ul>
             </div>
           </div>
-
-          <h4 className='group-head'>Desktop BIM software — <Link to="/BIMSoftware">details</Link></h4>
+          <h4 className='group-head'>Desktop BIM software — <Link to="/BIMSoftware">details and demo videos</Link></h4>
 
           <div className='main-con'>
             <div className='first-con'>
@@ -227,12 +211,11 @@ function Resume() {
             </div>
             <div className='second-con'>
               <ul>
-                <li>Rule-based IFC model-checking workbench: governed JSON rule profiles (required property, unique value, naming pattern, material, storey assignment) produce deterministic, explainable findings with guidance.</li>
-                <li>Revision Compare classifies every finding as Resolved, Persistent or New across model versions by matching IFC GlobalIds and stable condition keys; each rule returns failed, passed or not evaluated, so missing data never produces a false failure.</li>
+                <li><b>Deterministic model QA, the groundwork for BIM AI Agent:</b> a desktop workbench that checks IFC4 models against rules an engineer writes in a JSON profile (required properties, unique marks, naming patterns, assigned materials and storeys). Every result is repeatable and explained, expected vs. observed with guidance, and missing data is reported as not evaluated, never as a false failure.</li>
+                <li><b>Revision Compare:</b> compares two model revisions, labeling every issue <b>Resolved, Persistent or New</b> by IFC GlobalId, showing what was fixed.</li>
               </ul>
             </div>
           </div>
-
           <div className='main-con'>
             <div className='first-con'>
               <p>IFC Viewer</p>
@@ -245,42 +228,45 @@ function Resume() {
               </ul>
             </div>
           </div>
-
-          <h4 className='group-head'>Web applications — <Link to="/WebApps">details</Link></h4>
+          <h4 className='group-head'>Web applications — <Link to="/WebApps">details and demo videos</Link></h4>
 
           <div className='main-con'>
             <div className='first-con'>
-              <p>UNO Multiplayer Game (live)</p>
-              <p>TypeScript, React, Zustand, Cloudflare Workers (D1, Durable Objects)</p>
+              <p>UNO Multiplayer Web Game (live)</p>
+              <p>React, TypeScript, Vite, Cloudflare Workers (D1), Tailwind</p>
             </div>
             <div className='second-con'>
               <ul>
-                <li>Real-time multiplayer on Durable Objects and WebSockets with a single-writer authority model; presence tracking hands an abandoned seat to the AI, players reconnect into their seat, and newcomers claim AI seats mid-game through server-serialized claims.</li>
-                <li>Worker backend with PBKDF2 password hashing and JWT sessions and saves in D1; game rules as a pure, immutable TypeScript engine driving a heuristic AI.</li>
+                <li>Architected real-time online multiplayer on Cloudflare Workers using a single-writer authority model — the acting seat owns its move and the host owns unattended seats — keeping four clients consistent while the game rules run entirely in the browser.</li>
+                <li>Engineered resilience into live sessions: presence tracking hands an abandoned seat to the AI, players reconnect into their seat after a refresh, and newcomers can claim an AI seat mid-game through atomic, server-serialized seat claims.</li>
+                <li>Implemented the rules as a pure, immutable TypeScript engine independent of React, driving a heuristic weighted-decision AI.</li>
+                <li>Migrated the application from Next.js to Vite + React 18 + TypeScript, behind a backend-agnostic auth and persistence layer that runs on a Cloudflare Worker (D1, JWT sessions) or falls back to localStorage.</li>
               </ul>
             </div>
           </div>
-
+          <div className='main-con'>
+            <div className='first-con'>
+              <p>Visualization of Data Structures &amp; Algorithms (live)</p>
+              <p>D3.js, JavaScript, SVG, jQuery UI</p>
+            </div>
+            <div className='second-con'>
+              <ul>
+                <li>Built animated, step-by-step visualizations of eight data structures (array, linked list, stack, queue, hash table, BST, heap, graph) and six sorting algorithms, using D3.js and SVG rendering plus a 3D force-directed graph explorer.</li>
+                <li>Refactored the codebase into a registry-driven module architecture that separates data-structure logic, renderers, and page controllers, keeping the project a zero-build static site with no toolchain to maintain.</li>
+                <li>Added a live metrics HUD that tracks comparisons, swaps, and elapsed time during each sort, displayed alongside best, average, and worst-case Big-O complexity, with pause/resume and adjustable speed, array size, and value range.</li>
+              </ul>
+            </div>
+          </div>
           <div className='main-con'>
             <div className='first-con'>
               <p>Hide &amp; Seek Pathfinding Visualizer (live)</p>
-              <p>React, Vite, JavaScript</p>
+              <p>React 18, Vite, JavaScript</p>
             </div>
             <div className='second-con'>
               <ul>
-                <li>Animates six graph-search algorithms (Dijkstra, A*, BFS, DFS, greedy best-first, bidirectional) on a weighted grid with terrain cost and generated mazes; a race mode runs all six on one map and compares path cost against cells explored.</li>
-              </ul>
-            </div>
-          </div>
-
-          <div className='main-con'>
-            <div className='first-con'>
-              <p>Data Structures &amp; Algorithms Visualization (live)</p>
-              <p>D3.js, JavaScript, SVG</p>
-            </div>
-            <div className='second-con'>
-              <ul>
-                <li>Step-by-step D3/SVG animations of eight data structures and six sorting algorithms plus a 3D force-directed graph explorer, built on a registry-driven module architecture as a zero-build static site.</li>
+                <li>Implemented and animated six graph-search algorithms — Dijkstra, A*, BFS, DFS, greedy best-first, and bidirectional search — over a weighted grid with variable terrain cost and procedurally generated mazes.</li>
+                <li>Built a benchmarking mode that races all six on an identical map and plots path cost against cells explored, selecting the best fit by a lexicographic rule (optimal route first, then fewest nodes expanded).</li>
+                <li>Designed a reusable React component architecture and state-management model supporting live grid editing, preset scenarios, and comparative route analysis.</li>
               </ul>
             </div>
           </div>
@@ -348,10 +334,8 @@ function Resume() {
               <div className='list'>Desktop &amp; Web Applications</div>
               <div className='list'>API Development &amp; Integration</div>
               <div className='list'>AI Agents, Tool Use &amp; MCP</div>
-              <div className='list'>RAG &amp; LLM Evaluation</div>
               <div className='list'>Cloud Services &amp; Web APIs</div>
               <div className='list'>Revit / Civil 3D API Automation</div>
-              <div className='list'>Autodesk Platform Services</div>
               <div className='list'>Model QA/QC &amp; Validation</div>
               <div className='list'>BIM Standards &amp; Digital Delivery</div>
             </div>
@@ -374,10 +358,9 @@ function Resume() {
               <div className='list'>MVVM</div>
               <div className='list'>React</div>
               <div className='list'>Vite</div>
-              <div className='list'>Node.js (Fastify)</div>
+              <div className='list'>Node.js</div>
               <div className='list'>REST APIs</div>
               <div className='list'>Server-Sent Events</div>
-              <div className='list'>WebSockets</div>
               <div className='list'>Three.js</div>
               <div className='list'>D3.js</div>
             </div>
@@ -387,15 +370,13 @@ function Resume() {
             <div className='con'>
               <div className='list'>LLMs</div>
               <div className='list'>RAG</div>
-              <div className='list'>Embeddings &amp; Vector Search</div>
-              <div className='list'>Reranking</div>
+              <div className='list'>Vector Search</div>
               <div className='list'>LangGraph</div>
               <div className='list'>LangChain</div>
               <div className='list'>Multi-Agent Workflows</div>
               <div className='list'>MCP Servers</div>
               <div className='list'>Tool Calling</div>
               <div className='list'>Structured Outputs (Zod)</div>
-              <div className='list'>LLM Evaluation</div>
               <div className='list'>Workers AI</div>
               <div className='list'>Ollama</div>
               <div className='list'>AI-Assisted Development</div>
@@ -413,16 +394,6 @@ function Resume() {
             </div>
           </div>
           <div className='misc-con'>
-            <h3>Autodesk Platform Services</h3>
-            <div className='con'>
-              <div className='list'>Design Automation for Revit</div>
-              <div className='list'>Model Derivative</div>
-              <div className='list'>Viewer</div>
-              <div className='list'>OSS / Data Management</div>
-              <div className='list'>OAuth</div>
-            </div>
-          </div>
-          <div className='misc-con'>
             <h3>Data &amp; Cloud</h3>
             <div className='con'>
               <div className='list'>SQL</div>
@@ -430,7 +401,6 @@ function Resume() {
               <div className='list'>MySQL</div>
               <div className='list'>Cloudflare Workers</div>
               <div className='list'>D1</div>
-              <div className='list'>Durable Objects</div>
               <div className='list'>Vectorize</div>
               <div className='list'>ACC / BIM 360</div>
             </div>

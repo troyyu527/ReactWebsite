@@ -36,7 +36,7 @@ export const Slide = ({ project }) => {
 				<div className="photo-container">
 					<div className="photo-main">
 					{isVideoSelected ? (
-              <video width="100%" height="100%" controls autoPlay style={{ objectFit: 'cover' }}>
+              <video key={selectedVideo} width="100%" height="100%" controls autoPlay style={{ objectFit: 'cover' }}>
                 <source src={selectedVideo} type="video/mp4" />
               </video>
             ) : (
@@ -48,8 +48,8 @@ export const Slide = ({ project }) => {
           </div>
           <div className="photo-album">
             <ul>
-              {img.map((path, index) => (
-                <li key={index}>
+              {img.map((path) => (
+                <li key={path}>
                   <div
                     className={`thumbnail ${
                       path === selectedImage && !isVideoSelected ? 'img-selected' : ''
@@ -60,8 +60,8 @@ export const Slide = ({ project }) => {
                 </li>
               ))}
               {video &&
-                video.map((path, index) => (
-                  <li key={index}>
+                video.map((path) => (
+                  <li key={path}>
                     <div
                       className={`thumbnail thumbnail-video ${
                         path === selectedVideo && isVideoSelected ? 'img-selected' : ''
